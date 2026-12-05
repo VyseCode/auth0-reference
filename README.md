@@ -1,3 +1,47 @@
+# Auth0 Reference Console
+
+A local Auth0-style developer tenant and identity dashboard built with Next.js, MongoDB, Mongoose, and Zod. The fictional Northstar Labs tenant is designed for UI and workflow exploration; it is not an Auth0 integration.
+
+## Run locally
+
+Requirements: Node.js 22+ and a local MongoDB service.
+
+```bash
+npm install
+cp .env.example .env.local
+npm run seed
+npm run dev -- --hostname 127.0.0.1 --port 4028
+```
+
+The default connection string is `mongodb://127.0.0.1:27017/auth0_ref`. The seed command is idempotent and uses upserts only; it does not delete or reset existing records. It can be run again at any time.
+
+## Included workflows
+
+- Applications and APIs: validated create, edit, and delete operations.
+- User directory: create, edit, delete, search, block/unblock, and assign/remove roles.
+- Roles and permissions: validated CRUD with permission lists and member counts.
+- Connections: illustrative Database, Social, and Enterprise configurations with enable/disable controls.
+- Actions and flows: describe and enable/disable safe local stages; no action code is executed.
+- Logs: filter and inspect seeded and generated management/simulation events.
+- Quickstarts: copy fictional sample configuration values.
+- Tenant settings: edit the seeded tenant, session duration, and simulated flow stages.
+- Login simulator: select a seeded test identity and generate a fake allow/deny event. The simulator accepts only identities marked as seeded.
+
+## Safety and scope
+
+This project does not collect or store passwords, issue real tokens, contact an external identity provider, send email or MFA challenges, or configure live authentication. The connection cards and quickstarts are reference data only. Simulated events are written to the local MongoDB audit collection and clearly labeled as simulations.
+
+All records are fictional. Test identity emails use the reserved `.test` domain. Newly created directory users are not eligible for the simulator; only seeded test identities are.
+
+## Quality checks
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run seed
+```
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
