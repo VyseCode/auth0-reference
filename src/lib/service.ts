@@ -34,7 +34,7 @@ export async function createResource(resource: Resource, value: unknown): Promis
     const tenant = await tenantModel.findOneAndUpdate(
       { slug },
       { $set: { ...data, slug } },
-      { new: true, upsert: true, runValidators: true },
+      { returnDocument: "after", upsert: true, runValidators: true },
     ).lean();
     return publicRecord(tenant);
   }
@@ -62,7 +62,7 @@ export async function updateResource(resource: Resource, id: string, value: unkn
   const updated = await modelsByResource[resource].findOneAndUpdate(
     recordKey(id),
     { $set: data },
-    { new: true, runValidators: true },
+    { returnDocument: "after", runValidators: true },
   ).lean();
   if (!updated) return null;
   await appendLog({
@@ -117,7 +117,7 @@ export async function assignRole(userId: string, roleId: string, assigned: boole
   const update = assigned
     ? { $addToSet: { roleIds: String((role as PublicEntity).slug) } }
     : { $pull: { roleIds: String((role as PublicEntity).slug) } };
-  const updated = await user.findOneAndUpdate(userQuery, update, { new: true }).lean();
+  const updated = await user.findOneAndUpdate(userQuery, update, { returnDocument: "after" }).lean();
   if (!updated) return null;
   await appendLog({
     event: assigned ? "user.role_assigned" : "user.role_removed",
